@@ -124,7 +124,7 @@ const chapters={
  look:['Shoto has a job.','Somehow, your dog is inside the snow globe. A tiny package sits beside him. The tag says “For Heather.”<br><br>Shoto has been instructed to guard it with his life.','Offer him a treat','bribe','Take 40 pictures of him','pics'],
  bribe:['A stunning betrayal.','He surrenders the package before you even produce the treat. Craig spent all afternoon training him for this.','Inspect the package','box'],
  pics:['Three are extraordinary.','The rest are blurry. You keep all forty, obviously. In the last one, Shoto is pushing the package toward you with his nose.','Good boy. Open it.','box'],
- box:['Sixteen little stars','Inside is a book with a star for every year you’ve been married. You flip through it. Every single page is blank.<br><br>Craig is trying very hard to look normal.','“Okay, Craig. Talk.”','letter','Mirror his expression','mirror'],
+ box:['Sixteen little stars','Inside is a book with a star for every year you’ve been married. You flip through it. Every single page is blank. Except for a dedication just inside the cover.<br><br>Craig is trying very hard to look normal.','“Okay, Craig. Talk.”','letter','Mirror his expression','mirror'],
  mirror:['He lasted four seconds.','He tries to keep a straight face. You do the exact same thing. Now you’re both laughing and he’s pointing at the envelope tucked inside the cover.','Open the envelope','letter'],
  letter:['','','Find out how it works','gift'],
  gift:['We’re writing a book.','On Christmas morning, look for an email from <strong>Storyworth</strong>. Every Monday, you’ll get a question. Let’s pick a quiet moment each week to answer it together, in our own words, with our favorite photos.<br><br>Next Christmas, we’ll have a real hardcover book of our stories.','A question for tonight','question'],
@@ -139,7 +139,7 @@ function draw(key){
  const intro=key==='intro',book=['box','mirror','gift'].includes(key)
  document.body.className=(embedded?'':'solo ')+(intro?'intro':key==='start'?'':'play')
  $('title').hidden=key!=='start'
- globe.hidden=intro||book||key==='letter'
+ globe.hidden=intro||book||key==="letter"||key==="frost"
  $('tag').textContent=key==='gift'?'✦ Quest complete ✦':key==='question'?'One for tonight':key==='letter'?'✦ A letter from Craig ✦':'✦ Christmas Eve · 2026 ✦'
  $('foot').textContent=key==='start'?'Christmas side quest  •  1 of 1':key==='dog'?'Heather’s Quest  •  Christmas 2026':''
  if(intro){
@@ -156,7 +156,7 @@ function shake(){
  setTimeout(()=>{globe.classList.remove('shake');busy=false;if(state==='start')draw('look')},matchMedia('(prefers-reduced-motion:reduce)').matches?10:630)
 }
 function closeQuest(){
- track.pause();if(embedded)parent.postMessage('close-christmas',location.origin)
+ aside.hidden=true;track.pause();if(embedded)parent.postMessage('close-christmas',location.origin)
  else location.href='/#birthday'
 }
 globe.onclick=shake
@@ -211,7 +211,7 @@ function burst(){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
  for(let i=0;i<38;i++){
  const dot=document.createElement('span')
- dot.className='spark';dot.textContent=['✦','❄','♥'][i%3]
+ dot.setAttribute("aria-hidden","true");dot.className="spark";dot.textContent=['✦','❄','♥'][i%3]
  dot.style.cssText='left:50%;top:50%;--x:'+(Math.random()-.5)*115+'vw;--y:'+(Math.random()-.57)*120+'vh;font-size:'+(9+Math.random()*19)+'px'
  document.body.append(dot);setTimeout(()=>dot.remove(),1650)
  }
@@ -247,9 +247,9 @@ draw=function(key){
  if(state==='intro'&&key==='start'){joke=false;track.currentTime=0;music()}
  if(key==='intro'){track.pause();aside.hidden=true}
  renderScene(key)
- if(key==='frost')frost()
+ decorateBook();if(key==="frost")frost()
  if(key==='gift'||key==='look'||key==='pics')burst()
- if(key==='letter'||key==='gift')aside.hidden=true
+ if(key==="letter"||key==="gift"||key==="frost")aside.hidden=true
  if(key==='pics'){
  const card=document.createElement('small');card.textContent='Camera roll  +40  •  Storage full';scene.prepend(card)
  }
@@ -259,6 +259,35 @@ draw=function(key){
  treat.onclick=()=>{treat.textContent='Treat delivered ✓';treat.disabled=true;burst();maomao('Excellent. He’s agreed to keep quiet about the other six.')}
  scene.querySelector('.action').before(treat)
  }
+}
+</script>
+<style>
+.book{cursor:pointer}
+.book i{animation:gleam .8s backwards;animation-delay:calc(var(--order) * 65ms)}
+@keyframes gleam{from{opacity:0;color:white;text-shadow:0 0 15px white}to{opacity:1}}
+.book:focus-visible{outline:2px solid #ffd79b;outline-offset:7px}
+.book:hover i,.book:focus i{color:white;text-shadow:0 0 9px #ffd070}
+.book .secret{font:italic 18px/1.27 Georgia,serif;padding:5% 13% 5% 19%}
+@media(max-height:710px){.book .secret{font-size:15px}}
+#seal button:focus-visible{z-index:2}
+#sound{font-size:12px;min-height:42px}
+@media(prefers-reduced-motion:reduce){.book i{animation:none}}
+</style>
+<script>
+function decorateBook(){
+ const book=scene.querySelector('.book')
+ if(!book)return
+ const title=book.querySelector('span')
+ const initial=title.innerHTML
+ book.tabIndex=0;book.setAttribute('role','button');book.setAttribute('aria-label','All the Eras of Us. Tap to read the dedication.')
+ book.querySelectorAll('i').forEach((star,i)=>{star.style.setProperty('--order',i);star.setAttribute('aria-hidden','true')})
+ book.onclick=()=>{
+   const flip=title.classList.toggle('secret')
+   title.innerHTML=flip?'For Heather,<br>my favorite part<br>of every story.<small>♥ CRAIG</small>':initial
+   book.setAttribute('aria-label',flip?'For Heather, my favorite part of every story. Love, Craig. Tap to return.':'All the Eras of Us. Tap to read the dedication.')
+   if(flip)burst()
+ }
+ book.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();book.click()}}
 }
 </script>
 </html>
