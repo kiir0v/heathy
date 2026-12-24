@@ -764,7 +764,7 @@ goto('start');
 body:has(#holiday[open]){overflow:hidden}
 #holidayStart{font:12px 'DM Mono',monospace;color:#ffda9e;padding:11px 16px;border-radius:25px;background:#2d183b;border:1px solid #9a7161;margin:12px auto;cursor:pointer}
 </style>
-<dialog id="holiday" aria-label="Heather's Christmas quest"><iframe title="The Christmas Delivery" src="/christmas.html?eve=26-final"></iframe></dialog>
+<dialog id="holiday" aria-label="Heather's Christmas quest"><iframe title="The Missing Gift" src="/christmas.html?eve=mystery"></iframe></dialog>
 <script>
 (()=>{
  const dialog=document.querySelector('#holiday')
@@ -773,7 +773,7 @@ body:has(#holiday[open]){overflow:hidden}
  launch.id='holidayStart'
  launch.textContent='✦ Christmas quest ✦'
  document.querySelector('.subtitle').after(launch)
- launch.onclick=e=>{e.stopPropagation();if(!bgm.paused)toggleMusic();dialog.showModal();frame.focus()}
+ launch.onclick=e=>{e.stopPropagation();if(!bgm.paused)toggleMusic();dialog.showModal();frame.focus();frame.contentWindow.postMessage('resume-case',location.origin)}
  window.addEventListener('message',e=>{
    if(e.origin===location.origin && e.source===frame.contentWindow && e.data==='close-christmas')dialog.close()
  })

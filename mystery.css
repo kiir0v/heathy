@@ -1,0 +1,65 @@
+body.case{padding:18px 14px 72px}
+.case main{max-width:468px}
+.case h2{font-size:clamp(28px,6vw,38px);margin:9px 0 15px}
+.case p{font-size:16px;line-height:1.43}
+.case .action{margin:11px auto 6px;max-width:100%;padding:13px 10px}
+.case .link{padding:11px 8px;min-height:44px}
+#scene .banner{display:block;width:100%;max-height:180px;object-fit:cover;border-radius:14px;border:1px solid #ab836f}
+.paper{padding:15px 17px;background:linear-gradient(125deg,#fff6df,#eed5b8);color:#462035;border-radius:5px;outline:1px solid #c69569;outline-offset:-6px;box-shadow:0 8px 20px #110c2166}
+.paper small{color:#72394a;letter-spacing:1.25px}
+.paper p{font-size:15px;color:inherit;margin:7px auto}
+.mixrow{display:flex;align-items:center;border-top:1px dashed #b58977;padding:4px 0;gap:3px;text-align:left;line-height:1.15}
+.mixrow span{flex:1;font-size:16px}
+.mixrow i{display:block;font:11px 'DM Mono',monospace;color:#773c48}
+.mixrow button,.pick,.dial button{height:44px;min-width:44px;border:1px solid #98645e;border-radius:9px;font-size:23px}
+.mixrow button:active,.dial button:active{background:#8b3f54;color:white}
+.mixrow output{width:26px;text-align:center;font:20px Georgia}
+#whip{font:14px Georgia;padding:0 12px;width:120px}
+#whip[aria-pressed=true]{background:#90263c;color:white}
+.mixrow button:focus-visible,.photo:focus-visible{outline:2px solid #cf708f;outline-offset:1px}
+.clue{display:flex;align-items:center;text-align:left;gap:13px;margin:10px auto 13px;background:#211933;border:1px solid #735375;border-radius:12px;padding:9px 13px 9px 9px;color:#faedf9;font-size:16px;line-height:1.35}
+.clue img{width:74px;height:76px;border-radius:7px;object-fit:cover;object-position:67% center}
+.clue img.smug{object-position:50% center}
+.clue small{font-size:10px;letter-spacing:1.6px;margin-bottom:3px}
+.trail{display:flex;gap:6px;justify-content:center;margin:0 auto 14px}
+.trail i{width:23%;height:3px;background:#523954;border-radius:5px}
+.trail .lit{background:#ffc482;box-shadow:0 0 7px #ffd19766}
+.spaces{letter-spacing:.35em;font:26px 'DM Mono',monospace;color:#ffe0ab;margin:12px auto;white-space:pre}
+.herb{margin:8px auto 16px;display:flex;flex-direction:column;gap:5px}
+.herb div{display:flex;justify-content:center}
+.herb button{font:clamp(16px,4vw,20px) Georgia;width:10%;min-height:46px;border:solid #ae8367;border-width:1px 0}
+.herb button:first-child{border-left-width:1px;border-radius:7px 0 0 7px}
+.herb button:last-child{border-right-width:1px;border-radius:0 7px 7px 0}
+.herb button[aria-pressed=true]{color:#fff4db;background:#74334e}
+.case button:disabled{opacity:.5}
+.case .memory{border:1px solid #65517c;border-radius:13px;padding:14px 18px;text-align:left;background:#191328}
+.case .memory p{font:14px/1.6 'DM Mono',monospace}
+.case .memory em{color:#ffcddf}
+.case .memory button{border-radius:12px;text-align:left;padding:12px 16px;font-size:13px;width:100%}
+.strip{display:flex;gap:7px;margin:18px auto 12px}
+.photo{width:33.33%;background:#fff5da;color:#4e304e;box-shadow:0 6px 16px #0006;padding:5px 5px 11px;font:12px 'DM Mono',monospace;transform:rotate(-3deg)}
+.photo:nth-child(2){transform:translateY(-7px) rotate(3deg)}
+.photo svg{width:100%;overflow:hidden;margin-bottom:5px}
+.photo[aria-pressed=true]{outline:3px solid #ffbf6e;transform:translateY(-10px)}
+.wheel{width:min(235px,58vw);aspect-ratio:1;position:relative;border:1px solid #f2be81;border-radius:50%;background:radial-gradient(circle,#643148,#341934 54%,#ad704e 55%,#211428 57%,#4e2949 65%,#edbc79 66%,#502344 67%);box-shadow:0 0 45px #dd66952e;margin:18px auto 8px;touch-action:none;cursor:grab}
+.wheel:after{content:'▼';position:absolute;top:-12px;left:50%;transform:translateX(-50%);color:#ffe380}
+#ring{position:absolute;inset:0;transition:transform .25s}
+#ring i{font:16px Georgia;position:absolute;color:#ffe2a3;transform:translate(-50%,-50%)}
+#years{position:absolute;inset:0;display:grid;place-content:center;color:#fff0ca;font-size:43px;pointer-events:none}
+.dial{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px auto}
+.dial button{color:#ffe5ab;background:#40253b}
+.dial input{width:min(48%,200px);accent-color:#ffcb93}
+.quote{font:italic 26px/1.4 'Playfair Display',Georgia,serif;color:#fed8ac;padding:28px 14px}
+#year{display:block;margin:19px auto;background:#24162f;color:#ffe3a3;padding:12px 0 12px 12px;letter-spacing:12px;width:210px;font:32px 'DM Mono',monospace;border:1px solid #c49566;border-radius:8px;text-align:center}
+.case .pin{margin:24px 0;font-size:32px;letter-spacing:.2em;color:#ecc28c}
+#hint{color:#ffe3b3}
+#restart{display:block;margin:auto}
+#evidence{font:12px 'DM Mono',monospace;color:#f5cfa6}
+@media(max-width:365px){.mixrow span{font-size:14px}.clue{font-size:14px}.case .memory p{font-size:13px}.paper{padding:13px}.herb button{min-height:42px}}
+.case #foot{padding:0 72px;font-size:9px}
+.case .spaces{font:26px 'DM Mono',monospace;letter-spacing:.35em;color:#ffe0ab;min-height:34px}
+.case .clue{scroll-margin:20px}
+.case #year{letter-spacing:12px}
+.case .paper button{touch-action:manipulation}
+.case #sound{background:#190f27}
+.case .mixrow button:disabled{opacity:.6}
